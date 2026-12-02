@@ -233,7 +233,7 @@ footer{font:600 .8rem/1.4 var(--narrow); color:var(--muted); text-align:center; 
     <p class="vote"><b>Oct. 20, 2026:</b> O4WNA voted to deny the rezoning altogether.</p>
     <p class="vote"><b>Oct. 26, 2026:</b> NPU-M voted 41&ndash;8 to deny the rezoning.</p>
     <p class="vote"><b>Nov. 4, 2026:</b> The Historic Fourth Ward Park Conservancy board voted in opposition to the rezoning.</p>
-    <p class="vote"><b>Nov. 23, 2026:</b> City Council&rsquo;s Zoning Committee voted unanimously to adverse the rezoning.</p>
+    <p class="vote"><b>Nov. 23, 2026:</b> City Council&rsquo;s Zoning Committee voted unanimously to adverse (vote against) the rezoning.</p>
     <p class="vote next"><b>Next:</b> Full City Council vote, Dec. 7, 2026.</p>
   </div>
 
@@ -245,43 +245,8 @@ footer{font:600 .8rem/1.4 var(--narrow); color:var(--muted); text-align:center; 
       <span>Show your support<small>Email is pre-written. Just add your name and address, then hit send.</small></span>
       <span class="arrow" aria-hidden="true">&#8594;</span>
     </button>
-    <a class="btn secondary" id="zoom" href="#" target="_blank" rel="noopener">
-      <span>Register to vote at the NPU M meeting<small>Monday, October 26 · 6:15 PM · via Zoom</small></span>
-      <span class="arrow" aria-hidden="true">&#8599;</span>
-    </a>
   </div>
 
-  <section class="petition" id="petition" aria-labelledby="petTitle">
-    <span class="kicker">Neighbor petition · Takes 1 minute</span>
-    <h2 id="petTitle">What conditions should apply to this rezoning?</h2>
-    <p>If it's approved, these protections should be written into the zoning. Check the ones you support and add your name.</p>
-
-    <form id="petForm" novalidate>
-      <fieldset class="conds">
-        <legend>Conditions I support:</legend>
-        <button class="selall" type="button" id="selAll">Select all</button>
-        <label class="cond"><input type="checkbox" name="c" value="Keep 10-story height cap"><span><b>Keep the protections the community already fought for.</b> Keep the 10-story height cap from the current MRC-3-C zoning.</span></label>
-        <label class="cond"><input type="checkbox" name="c" value="Keep binding building and site plan"><span><b>Keep the site plan and building plan requirement.</b> This is part of the current MRC-3-C zoning. Whatever is approved must be built as shown, and it can't change without going back to the zoning board, so the community knows exactly what is being built.</span></label>
-        <label class="cond"><input type="checkbox" name="c" value="Protections for the park and neighboring homes"><span><b>Protections for the park and neighboring homes.</b> Historic Fourth Ward Park and 681 Angier Ave should both be treated as if zoned residential (R-5) for setback, buffer, height-plane and transitional purposes under MRC-3 zoning.</span></label>
-        <label class="cond"><input type="checkbox" name="c" value="No shadows on the park 9-3"><span><b>No shadows on the park.</b> The building does not cast shadows on Historic Fourth Ward Park from 9 a.m. to 3 p.m.</span></label>
-        <label class="cond"><input type="checkbox" name="c" value="Environmental, dust and erosion plan"><span><b>Environmental plan.</b> Require an environmental, dust, and erosion-control plan. The site sits about 5 feet from the park.</span></label>
-        <label class="cond"><input type="checkbox" name="c" value="Replace 22 street parking spaces"><span><b>Replace parking.</b> Replace the 22 free street parking spaces used by park visitors that would be removed by this rezoning.</span></label>
-      </fieldset>
-
-      <div class="field"><label for="pName">Name</label><input id="pName" name="name" autocomplete="name" required maxlength="100"></div>
-      <div class="field"><label for="pEmail">Email address</label><input id="pEmail" name="email" type="email" autocomplete="email" required maxlength="120"></div>
-      <div class="field"><label for="pAddr">Street address</label><input id="pAddr" name="address" autocomplete="address-line1" required maxlength="120" placeholder="House number and street"></div>
-
-      <p class="err" id="pErr" role="alert" hidden></p>
-      <button class="btn send" type="submit" id="pSend">Sign the petition</button>
-      <p class="fine">Your name, street address and choices are shared with NPU-M, the Zoning Review Board, City Planning and City Council as part of this petition. Your email stays private and is used only to confirm your signature and send updates on this case.</p>
-    </form>
-
-    <div class="thanks" id="pThanks" hidden>
-      <span class="big">Thank you. Your name is on the petition.</span>
-      <p>Now make it count: register for the NPU M meeting on Monday, October 26.</p>
-    </div>
-  </section>
 
   <footer>Organized by Old Fourth Ward neighbors · Questions? <a href="mailto:O4Wneighbors@gmail.com" style="color:inherit">O4Wneighbors@gmail.com</a></footer>
 </main>
@@ -386,7 +351,6 @@ footer{font:600 .8rem/1.4 var(--narrow); color:var(--muted); text-align:center; 
     box.appendChild(f);
   } else { box.hidden = true; }
 
-  $("zoom").href = CONFIG.zoomRegistration;
 
   const ua = navigator.userAgent || "";
   const isIOS = /iPhone|iPad|iPod|CriOS|FxiOS|EdgiOS|GSA\//i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -456,7 +420,7 @@ footer{font:600 .8rem/1.4 var(--narrow); color:var(--muted); text-align:center; 
   const open = () => { scrim.hidden = false; $("gmail").focus(); };
   const close = () => { scrim.hidden = true; $("support").focus(); };
   $("support").addEventListener("click", () => { ping("support_open"); open(); });
-  ["gmail","outlook","mailapp","zoom"].forEach(id => $(id).addEventListener("click", () => ping(id)));
+  ["gmail","outlook","mailapp"].forEach(id => $(id).addEventListener("click", () => ping(id)));
   $("close").addEventListener("click", close);
   scrim.addEventListener("click", ev => { if (ev.target === scrim) close(); });
   document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !scrim.hidden) close(); });
